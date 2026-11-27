@@ -6,3 +6,5 @@
 
 /* Compact loadout: one horizontal line, no reserved second label row. */
 .operator{grid-template-rows:78px 24px 22px 18px 34px auto;gap:4px;padding:10px;align-content:start}.operator>strong{height:24px}.op-loadout{height:34px;padding-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap}.loadout-slot{display:flex;flex-direction:row;align-items:center;gap:4px;font-size:10px;line-height:12px}.loadout-slot .icon-slot{width:25px;height:25px}.loadout-slot small{font-size:10px;white-space:nowrap}.equipment{padding-top:5px;gap:3px}.equipment-row{min-height:28px}.equipment-row .icon-slot{width:26px;height:26px;flex-basis:26px}.operator .portrait-slot{align-self:center}.roster{align-items:stretch}
+
+.operator{grid-template-rows:78px 24px 22px 34px auto}.portrait-wrap{position:relative;width:88px;height:78px;justify-self:center}.operator .tier-icon{position:absolute;right:0;bottom:0;width:24px;height:24px;margin:0;object-fit:contain;filter:drop-shadow(0 1px 2px #000);z-index:1}
