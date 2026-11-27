@@ -69,6 +69,7 @@ export function createApp({
         assetBase: assetBaseUrl ? httpsUrl(assetBaseUrl).replace(/\/*$/, '/') : '/assets/'
     }
     const origin = publicOrigin ? new URL(publicOrigin).origin : ''
+    const staticOrigin = 'https://stronghold-tracker-static.onrender.com'
     return createServer({ requestTimeout: 30_000, headersTimeout: 10_000 }, async (request, response) => {
         for (const [name, value] of Object.entries(headers)) response.setHeader(name, value)
         let pathname
@@ -77,8 +78,16 @@ export function createApp({
         }
         try {
             if (pathname === '/api/qr/start' || pathname === '/api/qr/check') {
+                const fromStatic = request.headers.origin === staticOrigin
+                if (fromStatic) {
+                    response.setHeader('Access-Control-Allow-Origin', staticOrigin)
+                    response.setHeader('Vary', 'Origin')
+                    response.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+                    response.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+                    if (request.method === 'OPTIONS') { response.writeHead(204); return response.end() }
+                }
                 if (request.method !== 'POST') return json(response, 405, { error: '请求方式无效。' })
-                if (!sameOrigin(request, origin)) return json(response, 403, { error: '请从本站页面发起扫码。' })
+                if (!fromStatic && !sameOrigin(request, origin)) return json(response, 403, { error: '请从本站页面发起扫码。' })
                 const body = await readBody(request)
                 return json(response, 200, pathname.endsWith('/start') ? await qrAuth.start() : await qrAuth.check(body?.ticket))
             }
