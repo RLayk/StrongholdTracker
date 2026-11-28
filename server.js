@@ -69,7 +69,7 @@ export function createApp({
         assetBase: assetBaseUrl ? httpsUrl(assetBaseUrl).replace(/\/*$/, '/') : '/assets/'
     }
     const origin = publicOrigin ? new URL(publicOrigin).origin : ''
-    const staticOrigins = new Set(['https://stronghold-tracker-static.onrender.com','https://sptracker-rp0x.onrender.com'])
+    const staticOrigins = new Set(['https://stronghold-tracker-static.onrender.com','https://sptracker-rp0x.onrender.com','https://sprecord.onrender.com'])
     return createServer({ requestTimeout: 30_000, headersTimeout: 10_000 }, async (request, response) => {
         for (const [name, value] of Object.entries(headers)) response.setHeader(name, value)
         let pathname
